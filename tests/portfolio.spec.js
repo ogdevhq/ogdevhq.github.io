@@ -7,8 +7,8 @@ test('project directory has accurate destinations and readable layout', async ({
   const cards = page.locator('.project');
   await expect(cards).toHaveCount(5);
   for (let i = 0; i < projects.length; i++) {
-    await expect(cards.nth(i).getByRole('link', { name: 'Open demo' })).toHaveAttribute('href', `https://harvestmoonpete.github.io/${projects[i]}/`);
-    await expect(cards.nth(i).getByRole('link', { name: 'Source code' })).toHaveAttribute('href', `https://github.com/harvestmoonpete/${projects[i]}`);
+    await expect(cards.nth(i).getByRole('link', { name: 'Open demo' })).toHaveAttribute('href', `https://ogdevhq.github.io/${projects[i]}/`);
+    await expect(cards.nth(i).getByRole('link', { name: 'Source code' })).toHaveAttribute('href', `https://github.com/ogdevhq/${projects[i]}`);
   }
   await expect(page.locator('.lab')).toContainText('no public demo yet');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -17,13 +17,13 @@ test('project directory has accurate destinations and readable layout', async ({
 
 test('preview has a full-page fallback, closes by keyboard and restores focus', async ({ page }) => {
   // Keep this UI test independent of external demo availability.
-  await page.route('https://harvestmoonpete.github.io/**', route => route.fulfill({ body: '<html lang="en"><title>Demo fixture</title><p>Interactive demo fixture</p></html>', contentType: 'text/html' }));
+  await page.route('https://ogdevhq.github.io/**', route => route.fulfill({ body: '<html lang="en"><title>Demo fixture</title><p>Interactive demo fixture</p></html>', contentType: 'text/html' }));
   await page.goto('/');
   const open = page.getByRole('button', { name: 'Preview here' }).first();
   await open.click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.locator('iframe')).toHaveAttribute('title', 'Failure Lab interactive demo');
-  await expect(page.getByRole('link', { name: 'Open full page' })).toHaveAttribute('href', 'https://harvestmoonpete.github.io/failure-lab/');
+  await expect(page.getByRole('link', { name: 'Open full page' })).toHaveAttribute('href', 'https://ogdevhq.github.io/failure-lab/');
   await expect(page.getByRole('button', { name: 'Close project preview' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).not.toBeVisible();

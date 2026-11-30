@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://harvestmoonpete.github.io/sitemap.xml
+Sitemap: https://ogdevhq.github.io/sitemap.xml
