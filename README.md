@@ -1,4 +1,4 @@
-# Dan O. — engineering portfolio
+# Daniel O. — engineering portfolio
 
 A static personal website at https://ogdevhq.github.io/ presenting Failure Lab, Incident Desk, Referral Tracker, drift, and API Contract Watch. Each project links to a public browser demo and its source, with an optional embedded preview. Pairwise is explicitly local-only until a public deployment exists.
 
