@@ -30,3 +30,13 @@ test('preview has a full-page fallback, closes by keyboard and restores focus', 
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(open).toBeFocused();
 });
+
+test('contact section offers email, LinkedIn and GitHub', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Contact' }).click();
+  const contact = page.locator('#contact');
+  await expect(contact).toBeInViewport();
+  await expect(contact.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:donog98@gmail.com');
+  await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\/in\/[\w-]+\/?$/);
+  await expect(contact.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/ogdevhq');
+});
