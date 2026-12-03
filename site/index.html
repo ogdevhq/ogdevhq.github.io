@@ -18,7 +18,7 @@
   <title>Daniel Oliveros — Software Engineer II</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c11'/%3E%3Cpath d='M9 11l6 5-6 5' stroke='%23a78bfa' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 22h7' stroke='%235eead4' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Daniel Oliveros", "jobTitle": "Software Engineer II", "url": "https://ogdevhq.github.io/", "email": "mailto:donog98@gmail.com", "sameAs": ["https://github.com/ogdevhq", "https://www.linkedin.com/in/djo446/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Daniel Oliveros", "jobTitle": "Software Engineer II", "worksFor": {"@type": "Organization", "name": "TreviPay"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Missouri–Kansas City"}, "url": "https://ogdevhq.github.io/", "email": "mailto:donog98@gmail.com", "sameAs": ["https://github.com/ogdevhq", "https://www.linkedin.com/in/djo446/"]}</script>
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -28,6 +28,7 @@
   <div class="wrap top-inner">
     <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">&gt;_</span>ogdevhq</a>
     <nav aria-label="Main">
+      <a href="#experience">Experience</a>
       <a href="#projects">Work</a>
       <a href="#approach">Approach</a>
       <a href="https://github.com/ogdevhq">GitHub</a>
@@ -39,17 +40,16 @@
 <main id="top">
   <section class="hero wrap" aria-labelledby="title">
     <div class="hero-copy">
-      <p class="pill"><span class="dot" aria-hidden="true"></span>Software Engineer II · TypeScript · Node.js · Python</p>
+      <p class="pill"><span class="dot" aria-hidden="true"></span>Software Engineer II at TreviPay · B2B payments</p>
       <h1 id="title">Software you can<br><span class="grad">actually try.</span></h1>
-      <p class="lede">I'm Daniel. I build backend systems and product interfaces, then ship each one with a live demo. Break it, inspect it, then read the code.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">See the work <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="https://github.com/ogdevhq">Browse GitHub</a>
       </div>
       <dl class="stats">
-        <div><dt>Live demos</dt><dd>5</dd></div>
-        <div><dt>Full backends</dt><dd>3</dd></div>
-        <div><dt>Core languages</dt><dd>3</dd></div>
+        <div><dt>Years in production</dt><dd>4+</dd></div>
+        <div><dt>Invoices every 30 days</dt><dd>355k</dd></div>
+        <div><dt>Incident investigation</dt><dd>2h → 30m</dd></div>
       </dl>
     </div>
     <div class="terminal" aria-label="Terminal introduction" role="img">
@@ -57,7 +57,7 @@
       <pre class="term-body" aria-hidden="true" id="term"><span class="p">$</span> whoami
 Daniel Oliveros Guerra · software engineer II
 <span class="p">$</span> cat stack.txt
-TypeScript  Node.js  Python  React  PostgreSQL
+TypeScript  Node.js  AWS  Kubernetes  Terraform
 <span class="p">$</span> ls ~/projects
 <span class="c1">failure-lab/</span>  <span class="c2">incident-desk/</span>  <span class="c3">referral-tracker/</span>
 <span class="c4">drift-chat/</span>   <span class="c5">api-contract-watch/</span>
@@ -71,6 +71,53 @@ TypeScript  Node.js  Python  React  PostgreSQL
       <li aria-hidden="true">TypeScript</li><li aria-hidden="true">Node.js</li><li aria-hidden="true">Python</li><li aria-hidden="true">React</li><li aria-hidden="true">FastAPI</li><li aria-hidden="true">Fastify</li><li aria-hidden="true">PostgreSQL</li><li aria-hidden="true">RabbitMQ</li><li aria-hidden="true">Docker Compose</li><li aria-hidden="true">Playwright</li><li aria-hidden="true">OpenAPI</li><li aria-hidden="true">GitHub Actions</li>
     </ul>
   </div>
+
+  <section id="experience" class="wrap" aria-labelledby="experience-title">
+    <div class="section-head">
+      <p class="eyebrow">Experience</p>
+      <h2 id="experience-title">Building and operating B2B payments systems.</h2>
+    </div>
+    <div class="jobs">
+      <article class="job">
+        <header class="job-head">
+          <div><h3>TreviPay</h3><p class="job-role">Software Engineer II · B2B commercial payments / AP (HSBC partnership)</p></div>
+          <p class="job-dates">Sep 2022 – Present</p>
+        </header>
+        <ul>
+          <li>Owned TreviPay's invoice PDF pipeline, processing about 355,000 invoices every 30 days.</li>
+          <li>Built payment APIs and idempotent background jobs on AWS services provisioned through Terraform.</li>
+          <li>Created reusable Terraform templates for Kubernetes microservices, cutting setup from about a day to about an hour with agent-assisted setup.</li>
+          <li>Built Cursor/MCP on-call workflows integrating GitLab, Jira, Kubernetes, Postgres and observability tools, cutting incident investigation from about 2 hours to 30 minutes.</li>
+          <li>Implemented fail-closed SAST and dependency-scanning gates in GitLab CI to block known vulnerabilities before production.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <header class="job-head">
+          <div><h3>Cerner Corporation (Oracle)</h3><p class="job-role">Software Engineer · Intern → Full-time</p></div>
+          <p class="job-dates">May 2020 – Jun 2021</p>
+        </header>
+        <ul>
+          <li>Intern: built Orion pharmaceutical search and routing components in Java.</li>
+          <li>Full-time: built and containerized a React application for live HTTP status validation using Docker.</li>
+        </ul>
+      </article>
+    </div>
+    <div class="resume-extra">
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Java, SQL</dd></div>
+        <div><dt>Frontend</dt><dd>React, Jest</dd></div>
+        <div><dt>Backend</dt><dd>Node.js</dd></div>
+        <div><dt>Infra &amp; cloud</dt><dd>Terraform, Kubernetes, Docker, AWS Lambda, SNS, S3, Aurora Serverless v2, CloudWatch Synthetics</dd></div>
+        <div><dt>Data</dt><dd>PostgreSQL, Redis, BullMQ</dd></div>
+        <div><dt>AI, CI &amp; observability</dt><dd>Cursor, MCP, GitLab CI, SAST, SumoLogic, OpsGenie</dd></div>
+      </dl>
+      <div class="edu">
+        <p class="eyebrow">Education</p>
+        <h3>University of Missouri–Kansas City</h3>
+        <p>B.S. Computer Science · 2016 – 2020</p>
+      </div>
+    </div>
+  </section>
 
   <section id="projects" class="wrap" aria-labelledby="projects-title">
     <div class="section-head">

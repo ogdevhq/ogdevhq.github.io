@@ -40,3 +40,12 @@ test('contact section offers email, LinkedIn and GitHub', async ({ page }) => {
   await expect(contact.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', /^https:\/\/www\.linkedin\.com\/in\/[\w-]+\/?$/);
   await expect(contact.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/ogdevhq');
 });
+
+test('experience section shows resume roles, skills and education', async ({ page }) => {
+  await page.goto('/');
+  const exp = page.locator('#experience');
+  await expect(exp.getByRole('heading', { level: 3 })).toHaveText(['TreviPay', 'Cerner Corporation (Oracle)', 'University of Missouri–Kansas City']);
+  await expect(exp).toContainText('355,000 invoices every 30 days');
+  await expect(exp.locator('.skills dt')).toHaveCount(6);
+  await expect(page.locator('.lede')).toHaveCount(0);
+});
