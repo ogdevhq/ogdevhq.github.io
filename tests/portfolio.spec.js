@@ -10,7 +10,8 @@ test('project directory has accurate destinations and readable layout', async ({
     await expect(cards.nth(i).getByRole('link', { name: 'Open demo' })).toHaveAttribute('href', `https://ogdevhq.github.io/${projects[i]}/`);
     await expect(cards.nth(i).getByRole('link', { name: 'Source code' })).toHaveAttribute('href', `https://github.com/ogdevhq/${projects[i]}`);
   }
-  await expect(page.locator('.lab')).toContainText('no public demo yet');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Daniel Oliveros');
+  await expect(page.locator('.lab, .marquee, #approach')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
 });
