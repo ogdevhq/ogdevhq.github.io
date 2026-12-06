@@ -50,3 +50,16 @@ test('experience section shows resume roles, skills and education', async ({ pag
   await expect(exp.locator('.skills dt')).toHaveCount(6);
   await expect(page.locator('.lede')).toHaveCount(0);
 });
+
+test('terminal project names jump to their project cards', async ({ page }) => {
+  await page.goto('/');
+  const link = page.locator('#term a[href="#drift-chat"]');
+  await expect(link).toBeVisible();
+  await expect(page.locator('#term a[href="#projects"]')).toBeVisible();
+  await expect(page.locator('#term a[href="https://www.linkedin.com/in/djo446/"]')).toHaveText('Daniel Oliveros Guerra');
+  await expect(page.locator('#term a[href="#experience"]')).toHaveText('stack.txt');
+  await link.click();
+  await expect(page).toHaveURL(/#drift-chat$/);
+  await expect(page.locator('#drift-chat')).toBeInViewport();
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
+});
