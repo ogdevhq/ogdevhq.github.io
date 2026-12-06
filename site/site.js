@@ -6,7 +6,7 @@ let trigger;
 for (const button of document.querySelectorAll('[data-preview]')) {
   button.addEventListener('click', () => {
     trigger = button;
-    const url = `https://ogdevhq.github.io/${button.dataset.preview}/`;
+    const url = `https://ogdevhq.com/${button.dataset.preview}/`;
     const frame = document.createElement('iframe');
     frame.title = `${button.dataset.title} interactive demo`;
     frame.src = url;
