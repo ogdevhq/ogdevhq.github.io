@@ -1,3 +1,19 @@
+// Theme toggle: the inline script in <head> already applied the starting theme.
+const root = document.documentElement;
+const themeToggle = document.querySelector('#theme-toggle');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const applyTheme = theme => {
+  root.dataset.theme = theme;
+  themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  themeMeta?.setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0a0c11');
+};
+applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+themeToggle.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  applyTheme(theme);
+  try { localStorage.setItem('theme', theme); } catch {}
+});
+
 const dialog = document.querySelector('#preview');
 const frameHost = document.querySelector('#preview-frame');
 const title = document.querySelector('#preview-title');
