@@ -10,7 +10,10 @@ const applyTheme = theme => {
 applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
 themeToggle.addEventListener('click', () => {
   const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('theme-changing');
   applyTheme(theme);
+  clearTimeout(applyTheme.timer);
+  applyTheme.timer = setTimeout(() => root.classList.remove('theme-changing'), 450);
   try { localStorage.setItem('theme', theme); } catch {}
 });
 
