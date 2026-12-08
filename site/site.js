@@ -5,7 +5,7 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 const applyTheme = theme => {
   root.dataset.theme = theme;
   themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-  themeMeta?.setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0a0c11');
+  themeMeta?.setAttribute('content', theme === 'light' ? '#fafafa' : '#0f1115');
 };
 applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
 themeToggle.addEventListener('click', () => {
