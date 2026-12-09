@@ -22,9 +22,13 @@ const pickLanguage = () => {
 };
 const langToggle = document.querySelector('#lang-toggle');
 const langMenu = document.querySelector('#lang-menu');
+let wantedLanguage;
 const applyLanguage = async lang => {
+  wantedLanguage = lang;
   english ??= await loadStrings('en');
-  strings = lang === 'en' ? english : { ...english, ...(await loadStrings(lang)) };
+  const loaded = lang === 'en' ? english : { ...english, ...(await loadStrings(lang)) };
+  if (lang !== wantedLanguage) return; // a newer choice arrived while this one loaded
+  strings = loaded;
   root.lang = lang === 'zh' ? 'zh-Hans' : lang;
   translate();
   for (const button of langMenu.querySelectorAll('[data-lang]')) button.setAttribute('aria-current', button.dataset.lang === lang);

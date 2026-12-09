@@ -140,3 +140,21 @@ test('language menu switches the page, remembers the choice and closes with Esca
   await expect(page.locator('header nav a[href="#experience"]')).toHaveText('Experience');
   await expect(page.getByRole('button', { name: /Switch to (light|dark) theme/ })).toBeVisible();
 });
+
+test.describe('slow translation file', () => {
+  test.use({ locale: 'ja-JP' });
+  test('a language picked while the automatic one loads is not overridden', async ({ page }) => {
+    let release;
+    const held = new Promise(resolve => { release = resolve; });
+    await page.route('**/i18n/ja.json', async route => { await held; await route.continue(); });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Language' }).click();
+    await page.getByRole('button', { name: 'Deutsch' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    release();
+    await page.waitForResponse('**/i18n/ja.json');
+    await page.waitForTimeout(300);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page.locator('header nav a[href="#experience"]')).toHaveText('Erfahrung');
+  });
+});
