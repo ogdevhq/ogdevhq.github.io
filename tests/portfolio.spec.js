@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+
+const languages = ['en', 'es', 'zh', 'ja', 'ko', 'de'];
+const strings = Object.fromEntries(languages.map(lang => [lang, JSON.parse(readFileSync(new URL(`../site/i18n/${lang}.json`, import.meta.url)))]));
 
 test('project directory has accurate destinations and readable layout', async ({ page }) => {
   await page.goto('/');
@@ -81,4 +85,58 @@ test('first visit follows the system light setting', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('every translation file has exactly the English keys, all filled in', () => {
+  const keys = Object.keys(strings.en).sort();
+  for (const lang of languages) {
+    expect(Object.keys(strings[lang]).sort(), lang).toEqual(keys);
+    for (const key of keys) expect(strings[lang][key].trim(), `${lang} ${key}`).not.toBe('');
+  }
+});
+
+test('en.json matches the English in the page and covers every tagged string', async ({ page }) => {
+  await page.goto('/');
+  const tagged = await page.evaluate(() => ({
+    text: [...document.querySelectorAll('[data-i18n]')].map(el => [el.dataset.i18n, el.textContent]),
+    attrs: [...document.querySelectorAll('[data-i18n-attr]')].map(el => { const [attr, key] = el.dataset.i18nAttr.split(':'); return [key, el.getAttribute(attr)]; })
+  }));
+  for (const [key, value] of [...tagged.text, ...tagged.attrs]) expect(value, key).toBe(strings.en[key]);
+});
+
+for (const [locale, lang, htmlLang] of [['es-MX', 'es', 'es'], ['zh-TW', 'zh', 'zh-Hans'], ['ja-JP', 'ja', 'ja'], ['ko-KR', 'ko', 'ko'], ['de-DE', 'de', 'de'], ['fr-FR', 'en', 'en']]) {
+  test.describe(`browser locale ${locale}`, () => {
+    test.use({ locale });
+    test(`shows ${lang}, stays accessible and fits the screen`, async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('html')).toHaveAttribute('lang', htmlLang);
+      const nav = page.locator('header nav');
+      await expect(nav.locator('a[href="#experience"]')).toHaveText(strings[lang]['nav.experience']);
+      await expect(page.locator('#contact h2')).toHaveText(strings[lang]['cta.title']);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);
+    });
+  });
+}
+
+test('language menu switches the page, remembers the choice and closes with Escape', async ({ page }) => {
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Language' });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('button', { name: '日本語' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await expect(page.locator('header nav a[href="#experience"]')).toHaveText('経歴');
+  await expect(page.locator('#lang-menu')).toBeHidden();
+  await expect(page.getByRole('button', { name: '言語' })).toBeFocused();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await page.getByRole('button', { name: '言語' }).click();
+  await expect(page.getByRole('button', { name: '日本語' })).toHaveAttribute('aria-current', 'true');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#lang-menu')).toBeHidden();
+  await page.getByRole('button', { name: '言語' }).click();
+  await page.getByRole('button', { name: 'English' }).click();
+  await expect(page.locator('header nav a[href="#experience"]')).toHaveText('Experience');
+  await expect(page.getByRole('button', { name: /Switch to (light|dark) theme/ })).toBeVisible();
 });
